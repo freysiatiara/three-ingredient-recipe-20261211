@@ -15,6 +15,10 @@ def main():
         raise ValueError("entry must be 1-160 characters")
     if "\n" in TEXT or "\r" in TEXT:
         raise ValueError("entry must be a single line")
+    if not TEXT.strip():
+        raise ValueError("entry must not be only whitespace")
+    if TEXT != TEXT.strip():
+        raise ValueError("entry must not start or end with whitespace")
 
     output_path = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     parent = os.path.dirname(output_path)
